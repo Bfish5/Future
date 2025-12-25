@@ -1,0 +1,1320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Glenelg Plumbing — Clear fixes, clean work, calm homes.</title>
+  <meta name="description" content="Glenelg Plumbing: full-service residential & commercial plumbing. Emergency response, water heaters, drains, leak detection, sewer repair, renovations, maintenance plans. Trusted, tidy, transparent." />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#0f1a2f;
+      --card:#0f1a2a;
+      --muted:#a7b3cf;
+      --text:#eaf0ff;
+      --ink:#d6def6;
+      --line:rgba(255,255,255,.10);
+      --accent:#7dd3fc;
+      --accent2:#a78bfa;
+      --good:#34d399;
+      --warn:#fbbf24;
+      --bad:#fb7185;
+      --shadow: 0 12px 32px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius2: 14px;
+      --max: 1100px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: var(--sans);
+      background: radial-gradient(1200px 900px at 20% 0%, rgba(125,211,252,.18), transparent 60%),
+                  radial-gradient(900px 700px at 80% 10%, rgba(167,139,250,.18), transparent 55%),
+                  linear-gradient(180deg, #060a12 0%, #0b1220 30%, #070a12 100%);
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 22px}
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(6,10,18,.70);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px; text-decoration:none;
+    }
+    .mark{
+      width:34px; height:34px; border-radius:10px;
+      background: linear-gradient(135deg, rgba(125,211,252,.95), rgba(167,139,250,.9));
+      box-shadow: 0 8px 22px rgba(125,211,252,.15);
+      position:relative;
+    }
+    .mark:after{
+      content:"";
+      position:absolute; inset:8px;
+      border-radius:7px;
+      border:2px solid rgba(6,10,18,.65);
+      opacity:.45;
+    }
+    .brand strong{letter-spacing:.2px}
+    .brand span{display:block; font-size:12px; color:var(--muted)}
+    .links{
+      display:flex; flex-wrap:wrap; gap:10px;
+      align-items:center; justify-content:flex-end;
+    }
+    .links a{
+      text-decoration:none;
+      font-size:13px;
+      color:rgba(234,240,255,.88);
+      padding:8px 10px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.00);
+    }
+    .links a:hover{border-color: rgba(125,211,252,.35); background: rgba(125,211,252,.08)}
+    .cta{
+      text-decoration:none;
+      font-size:13px;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid rgba(125,211,252,.35);
+      background: rgba(125,211,252,.10);
+      box-shadow: 0 10px 20px rgba(0,0,0,.18);
+      white-space:nowrap;
+    }
+    .cta:hover{background: rgba(125,211,252,.16)}
+    header.hero{
+      padding:72px 0 30px;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:28px;
+      align-items:start;
+    }
+    .kicker{
+      color:var(--muted);
+      font-size:13px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      margin:0 0 10px;
+    }
+    h1{
+      font-size:44px;
+      line-height:1.08;
+      margin:0 0 16px;
+      letter-spacing:-.02em;
+    }
+    .sub{
+      font-size:18px;
+      color:rgba(234,240,255,.82);
+      margin:0 0 18px;
+      max-width: 58ch;
+    }
+    .pillRow{
+      display:flex; flex-wrap:wrap; gap:8px;
+      margin:16px 0 22px;
+    }
+    .pill{
+      font-size:12px;
+      color:rgba(234,240,255,.86);
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+    }
+    .heroCard{
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: var(--shadow);
+    }
+    .heroCard h3{margin:0 0 8px; font-size:14px; color:rgba(234,240,255,.9); letter-spacing:.02em}
+    .heroCard p{margin:0 0 12px; color:var(--muted); font-size:13px}
+    .heroCard .mini{
+      display:grid; grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    .mini .stat{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(6,10,18,.25);
+      border-radius: 14px;
+      padding:12px;
+    }
+    .stat b{display:block; font-size:18px}
+    .stat span{display:block; font-size:12px; color:var(--muted)}
+    .heroImg{
+      width:100%;
+      aspect-ratio: 4/3;
+      border-radius: 16px;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      margin-top:14px;
+    }
+    .heroImg img{width:100%; height:100%; object-fit:cover; display:block}
+    .rowBtns{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      border-radius: 14px;
+      padding:12px 14px;
+      text-decoration:none;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      font-size:14px;
+    }
+    .btn.primary{
+      border-color: rgba(125,211,252,.45);
+      background: rgba(125,211,252,.12);
+    }
+    .btn:hover{background: rgba(255,255,255,.09)}
+    .btn.primary:hover{background: rgba(125,211,252,.18)}
+    .divider{height:1px; background: var(--line); margin:34px 0}
+    section{padding:34px 0}
+    .sectionTitle{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:16px; margin:0 0 14px;
+    }
+    .sectionTitle h2{
+      margin:0;
+      font-size:26px;
+      letter-spacing:-.01em;
+      line-height:1.15;
+    }
+    .sectionTitle p{
+      margin:0;
+      color:var(--muted);
+      max-width: 54ch;
+      font-size:13px;
+    }
+    .grid2{
+      display:grid; grid-template-columns: 1fr 1fr; gap:18px;
+    }
+    .grid3{
+      display:grid; grid-template-columns: repeat(3,1fr); gap:14px;
+    }
+    .card{
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      padding:18px;
+      box-shadow: 0 8px 18px rgba(0,0,0,.18);
+    }
+    .card h3{margin:0 0 8px; font-size:16px}
+    .card p{margin:0 0 10px; color:rgba(234,240,255,.84)}
+    .card small{color:var(--muted)}
+    .list{
+      margin:10px 0 0;
+      padding:0 0 0 18px;
+      color:rgba(234,240,255,.84);
+    }
+    .list li{margin:6px 0}
+    .quote{
+      border-left: 3px solid rgba(125,211,252,.55);
+      padding-left:14px;
+      color:rgba(234,240,255,.86);
+      margin:12px 0 0;
+    }
+    .imgSlot{
+      border-radius: var(--radius2);
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      aspect-ratio: 16/10;
+      margin: 12px 0 0;
+    }
+    .imgSlot img{width:100%; height:100%; object-fit:cover; display:block}
+    .tag{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      font-family: var(--mono);
+      font-size:12px;
+      color: rgba(234,240,255,.85);
+      padding:7px 9px;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: 999px;
+      background: rgba(6,10,18,.20);
+    }
+    .tag .dot{width:8px; height:8px; border-radius:99px; background: rgba(52,211,153,.9)}
+    .tag.warn .dot{background: rgba(251,191,36,.95)}
+    .tag.bad .dot{background: rgba(251,113,133,.9)}
+    .split{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:18px;
+      align-items:start;
+    }
+    .callout{
+      border-radius: var(--radius);
+      padding:18px;
+      border:1px solid rgba(167,139,250,.28);
+      background: radial-gradient(900px 260px at 10% 0%, rgba(167,139,250,.18), transparent 60%),
+                  rgba(255,255,255,.04);
+    }
+    .callout h3{margin:0 0 8px}
+    .callout p{margin:0 0 10px; color:rgba(234,240,255,.86)}
+    .faq details{
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 10px 0;
+    }
+    .faq summary{
+      cursor:pointer;
+      font-weight:600;
+      list-style:none;
+    }
+    .faq summary::-webkit-details-marker{display:none}
+    .faq details p{color:rgba(234,240,255,.86); margin:10px 0 0}
+    .form{
+      display:grid; grid-template-columns: 1fr 1fr; gap:12px;
+      margin-top: 14px;
+    }
+    .form label{display:block; font-size:12px; color:var(--muted); margin:0 0 6px}
+    .form input, .form select, .form textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(6,10,18,.30);
+      color:var(--text);
+      outline:none;
+    }
+    .form textarea{min-height: 120px; resize: vertical}
+    .form .full{grid-column: 1 / -1}
+    footer{
+      padding: 34px 0 52px;
+      border-top: 1px solid var(--line);
+      color: rgba(234,240,255,.78);
+    }
+    .footGrid{display:grid; grid-template-columns: 1.2fr .8fr; gap:18px}
+    .fine{
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 12px;
+    }
+    .mono{font-family: var(--mono)}
+    .nowrap{white-space:nowrap}
+    @media (max-width: 920px){
+      .heroGrid, .split, .grid2{grid-template-columns:1fr}
+      h1{font-size:38px}
+      .grid3{grid-template-columns: 1fr}
+      .form{grid-template-columns:1fr}
+      .links{display:none}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <div class="nav">
+        <a class="brand" href="#top" aria-label="Glenelg Plumbing home">
+          <div class="mark" aria-hidden="true"></div>
+          <div>
+            <strong>Glenelg Plumbing</strong>
+            <span>Licensed • Insured • Tidy work, clear pricing</span>
+          </div>
+        </a>
+
+        <nav class="links" aria-label="Primary navigation">
+          <a href="#services">Services</a>
+          <a href="#approach">How we work</a>
+          <a href="#proof">Proof</a>
+          <a href="#stories">Case studies</a>
+          <a href="#maintenance">Maintenance</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact" class="cta">Request a quote</a>
+        </nav>
+
+        <a class="cta" href="#contact">Request a quote</a>
+      </div>
+    </div>
+  </div>
+
+  <a id="top"></a>
+  <header class="hero">
+    <div class="wrap">
+      <div class="heroGrid">
+        <div>
+          <p class="kicker">Plumbing, re-built for modern homeowners & busy businesses</p>
+          <h1>Clear fixes. Clean work. Calm homes.</h1>
+          <p class="sub">
+            Glenelg Plumbing is a full-service plumbing company that treats your time, your floors, and your trust like
+            they matter. We handle emergencies, repairs, upgrades, and renovations with a simple operating system:
+            diagnose precisely, explain plainly, fix correctly, and leave the space cleaner than we found it.
+          </p>
+
+          <div class="pillRow" aria-label="Highlights">
+            <span class="pill">Same-week scheduling (most jobs)</span>
+            <span class="pill">24/7 emergency response</span>
+            <span class="pill">Upfront estimates</span>
+            <span class="pill">Photo documentation</span>
+            <span class="pill">Respect-first technicians</span>
+          </div>
+
+          <div class="rowBtns">
+            <a class="btn primary" href="#contact">Get an estimate</a>
+            <a class="btn" href="#services">Explore services</a>
+            <a class="btn" href="#approach">See our process</a>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="grid2">
+            <div class="card">
+              <h3>What we’re about</h3>
+              <p>
+                We’re the plumber you call when you want the work done once, done right, and explained in a way that
+                actually makes sense. Plumbing is not magic; it’s water physics, materials, and maintenance—managed
+                carefully, or neglected until it becomes expensive. We choose the careful route.
+              </p>
+              <p class="quote">
+                “If you’ve ever felt stuck between panic and confusion during a leak or backup, our goal is to replace
+                that with clarity and confidence.”
+              </p>
+            </div>
+
+            <div class="heroCard">
+              <h3>Fast facts (fake but plausible)</h3>
+              <p>Our numbers are illustrative, but our standards are real.</p>
+              <div class="mini">
+                <div class="stat">
+                  <b>2,700+</b>
+                  <span>service calls / year</span>
+                </div>
+                <div class="stat">
+                  <b>38 min</b>
+                  <span>avg. emergency dispatch (local)</span>
+                </div>
+                <div class="stat">
+                  <b>4.9 / 5</b>
+                  <span>client rating (internal survey)</span>
+                </div>
+                <div class="stat">
+                  <b>12 yrs</b>
+                  <span>avg. technician experience</span>
+                </div>
+              </div>
+
+              <div class="heroImg" aria-label="Hero image slot">
+                <img src="plumber1.jpg" alt="Plumber arriving with tools at a residential home (placeholder: plumber1.jpg)">
+              </div>
+
+              <p style="margin:12px 0 0; color:var(--muted); font-size:12px">
+                Image placeholder: <span class="mono">plumber1.jpg</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="callout" aria-label="Quick service menu">
+          <h3>Quick service menu</h3>
+          <p>
+            If you’re scanning quickly: here are the most common reasons people call Glenelg Plumbing, plus what we
+            do differently on each.
+          </p>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 6px">
+            <span class="tag"><span class="dot"></span> Leak detection</span>
+            <span class="tag warn"><span class="dot"></span> Sewer backup</span>
+            <span class="tag"><span class="dot"></span> Water heater</span>
+            <span class="tag"><span class="dot"></span> Drain clearing</span>
+            <span class="tag"><span class="dot"></span> Renovations</span>
+            <span class="tag bad"><span class="dot"></span> Frozen pipe</span>
+          </div>
+
+          <p>
+            We use camera inspection where it’s useful, moisture mapping when it’s necessary, and we never “parts-cannon”
+            your home by swapping components until the problem disappears. We build a diagnosis, then a plan.
+          </p>
+          <p>
+            <strong>Promise:</strong> you’ll receive an explanation you can repeat to someone else without feeling silly.
+          </p>
+
+          <div class="imgSlot">
+            <img src="plumber2.jpg" alt="Technician inspecting pipes under sink (placeholder: plumber2.jpg)">
+          </div>
+          <p style="margin:10px 0 0; color:var(--muted); font-size:12px">
+            Image placeholder: <span class="mono">plumber2.jpg</span>
+          </p>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap"><div class="divider"></div></div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <h2>Services</h2>
+        <p>
+          Full coverage for homes, offices, restaurants, rentals, and light industrial spaces.
+          We focus on durable fixes and practical upgrades—not temporary patches.
+        </p>
+      </div>
+
+      <div class="grid3">
+        <div class="card">
+          <h3>Emergency plumbing (24/7)</h3>
+          <p>
+            Emergencies feel urgent because they are. But they’re also solvable when handled calmly and quickly.
+            Our emergency response is designed to stop damage first, restore function second, and then build a plan
+            to prevent repeats.
+          </p>
+          <ul class="list">
+            <li><strong>Burst or frozen pipes:</strong> isolate, depressurize, repair, and inspect adjacent fittings.</li>
+            <li><strong>Overflowing toilets:</strong> identify blockage vs. venting vs. failed internal parts.</li>
+            <li><strong>Sewer backups:</strong> clear, camera, recommend repair strategy (no guesswork).</li>
+            <li><strong>No hot water:</strong> safe checks for gas/electric, relief valves, thermostats, sediment.</li>
+          </ul>
+          <p>
+            We also provide “damage prevention guidance” on-site—how to shut off water, what to dry first, what not to
+            do (like using chemical drain cleaners after a backup). That reduces secondary damage and insurance headaches.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Drain clearing & root management</h3>
+          <p>
+            Drains are often treated like a simple clog. In reality, drains are a system: slope, venting, pipe material,
+            prior repairs, and usage patterns. Our drain work aims for long-term flow, not short-term relief.
+          </p>
+          <ul class="list">
+            <li><strong>Kitchen drains:</strong> grease management strategies and safe cleaning practices.</li>
+            <li><strong>Bathroom drains:</strong> hair, soap scum, and venting issues.</li>
+            <li><strong>Main lines:</strong> camera inspection to confirm condition and locate roots or offsets.</li>
+            <li><strong>Commercial drains:</strong> higher loads, grease traps, preventative schedules.</li>
+          </ul>
+          <p>
+            When roots are involved, we explain the true choices: periodic cutting vs. relining vs. replacement,
+            and what each option costs over a 5–10 year horizon. “Cheapest today” is rarely cheapest overall.
+          </p>
+          <div class="imgSlot">
+            <img src="plumber3.jpg" alt="Drain camera inspection setup (placeholder: plumber3.jpg)">
+          </div>
+          <p style="margin:10px 0 0; color:var(--muted); font-size:12px">
+            Image placeholder: <span class="mono">plumber3.jpg</span>
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Water heaters (tank & tankless)</h3>
+          <p>
+            Hot water shouldn’t be a daily gamble. We install and maintain water heaters with attention to safety,
+            efficiency, and the realities of your household or business schedule.
+          </p>
+          <ul class="list">
+            <li><strong>Tank replacement:</strong> correct sizing, expansion tank checks, updated shutoffs.</li>
+            <li><strong>Tankless upgrades:</strong> venting and gas supply verification, descaling plans.</li>
+            <li><strong>Repairs:</strong> thermostats, heating elements, gas control valves, ignition components.</li>
+            <li><strong>Maintenance:</strong> flushing, anode inspection, and performance diagnostics.</li>
+          </ul>
+          <p>
+            We don’t “upsell tankless” blindly. In some homes, tankless is perfect; in others, it creates new constraints
+            (like higher gas demand or descaling needs). We recommend what fits your usage pattern and infrastructure.
+          </p>
+        </div>
+      </div>
+
+      <div style="height:14px"></div>
+
+      <div class="grid3">
+        <div class="card">
+          <h3>Leak detection & repair</h3>
+          <p>
+            Leaks are expensive because they’re quiet. A pinhole leak behind drywall can waste thousands of gallons and
+            lead to mold, flooring damage, and structural issues. Our approach uses targeted diagnostics, not demolition.
+          </p>
+          <ul class="list">
+            <li><strong>Moisture mapping:</strong> confirms spread; helps plan surgical access.</li>
+            <li><strong>Pressure tests:</strong> isolate whether leak is supply-side or fixture-side.</li>
+            <li><strong>Thermal indicators:</strong> useful for hot-water line leaks.</li>
+            <li><strong>Repair strategies:</strong> spot repair, partial repipe, full repipe when justified.</li>
+          </ul>
+          <p>
+            After repair, we document what failed and why, because the “why” tells you whether the rest of the system is
+            at risk. That’s how you avoid repeat emergencies.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Renovation & remodel plumbing</h3>
+          <p>
+            Remodeling is where plumbing mistakes become permanent. We collaborate with contractors, designers, and
+            homeowners to ensure your new bathroom or kitchen isn’t just beautiful—it’s reliable and serviceable.
+          </p>
+          <ul class="list">
+            <li><strong>Layout planning:</strong> drain and vent alignment, fixture clearances, access panels.</li>
+            <li><strong>Rough-in & trim-out:</strong> pressure tests, clean-outs, and code-compliant venting.</li>
+            <li><strong>Fixture selection support:</strong> valves that won’t fail, cartridges you can actually find.</li>
+            <li><strong>Future-proofing:</strong> shutoff placement, isolation valves, and service access.</li>
+          </ul>
+          <p>
+            Our goal is that five years later, when you need a minor repair, the person who opens the wall doesn’t curse
+            the decisions made today.
+          </p>
+          <div class="imgSlot">
+            <img src="plumber4.jpg" alt="Bathroom remodel rough-in plumbing (placeholder: plumber4.jpg)">
+          </div>
+          <p style="margin:10px 0 0; color:var(--muted); font-size:12px">
+            Image placeholder: <span class="mono">plumber4.jpg</span>
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Commercial plumbing & compliance</h3>
+          <p>
+            Commercial plumbing is about uptime and responsibility. A restaurant can’t close because a hand sink won’t
+            drain; an office can’t ignore a leaking restroom; a property manager needs predictable service.
+          </p>
+          <ul class="list">
+            <li><strong>Backflow prevention:</strong> installation, testing coordination, documentation packets.</li>
+            <li><strong>Grease management:</strong> trap installs, cleanouts, and preventative scheduling.</li>
+            <li><strong>Restroom systems:</strong> flush valves, sensor fixtures, pressure regulation.</li>
+            <li><strong>Tenant coordination:</strong> off-hours work and communication that reduces friction.</li>
+          </ul>
+          <p>
+            We keep records tidy. The goal isn’t just to pass inspections—it’s to make future service faster and cheaper.
+          </p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="split">
+        <div class="card">
+          <h3>Service boundaries (what we do and don’t do)</h3>
+          <p>
+            Trust is clearer when boundaries are explicit. We do not pretend to be “everything services.” We are a
+            plumbing-first company that partners with other trades when appropriate. That reduces risk and increases
+            quality.
+          </p>
+          <ul class="list">
+            <li><strong>We do:</strong> plumbing repairs, diagnostics, installs, and code-aligned upgrades.</li>
+            <li><strong>We do:</strong> sewer camera inspection and practical repair recommendations.</li>
+            <li><strong>We do:</strong> coordination with restoration teams when water damage occurs.</li>
+            <li><strong>We don’t:</strong> perform electrical panel work, structural framing, or mold remediation.</li>
+            <li><strong>We don’t:</strong> recommend unverified “miracle” products or risky shortcuts.</li>
+          </ul>
+          <p>
+            When a job requires additional trades, we’ll tell you exactly which specialist you need and what to ask them.
+            That way you stay in control, even if multiple teams are involved.
+          </p>
+        </div>
+
+        <div class="callout">
+          <h3>What “upfront” means here</h3>
+          <p>
+            Some companies say “upfront pricing” and then pressure you into an expensive tier because you’re scared.
+            We don’t do that. Upfront means:
+          </p>
+          <ul class="list">
+            <li>You get an estimate before work begins.</li>
+            <li>You see options when options exist (repair vs. replace, standard vs. premium materials).</li>
+            <li>You see the assumptions behind the estimate (access conditions, parts availability, time windows).</li>
+            <li>You’re told what could change the price and why.</li>
+          </ul>
+          <p>
+            No theatrics. No urgency manipulation. Just information and a steady hand.
+          </p>
+          <div class="imgSlot">
+            <img src="plumber5.jpg" alt="Technician discussing estimate with homeowner (placeholder: plumber5.jpg)">
+          </div>
+          <p style="margin:10px 0 0; color:var(--muted); font-size:12px">
+            Image placeholder: <span class="mono">plumber5.jpg</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <h2>How we work</h2>
+        <p>
+          Our process is designed for predictable outcomes: fewer repeat problems, fewer surprises, less mess, and better
+          communication.
+        </p>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>1) Intake that actually helps</h3>
+          <p>
+            When you call or submit a request, we don’t just book a time—we ask a handful of questions that reduce wasted
+            visits. If you’re comfortable, we’ll request photos or a short video. That can reveal obvious issues (like a
+            supply line dripping) and helps us bring the right parts.
+          </p>
+          <p>
+            You’ll also get clear guidance on immediate safety: when to shut off water, how to protect cabinets, whether
+            to avoid running the dishwasher, and what signs indicate a sewer hazard (which affects how you should handle
+            it). This is the first moment trust is built: clarity before we even arrive.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>2) Diagnosis before action</h3>
+          <p>
+            Plumbing problems tempt people to act fast. But fast and wrong is expensive. We start by confirming symptoms,
+            isolating variables, and testing what matters. If a drain is slow, we don’t assume a clog; we consider venting,
+            slope, partial collapse, or even a failing trap seal. If a water heater is “not hot,” we test output temperature
+            at multiple points and check for mixing valves or crossover.
+          </p>
+          <p>
+            Our technicians are trained to explain their thinking. The goal is not to impress you with jargon; it’s to make
+            the plan feel logical.
+          </p>
+        </div>
+      </div>
+
+      <div style="height:14px"></div>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>3) Options, not pressure</h3>
+          <p>
+            Most plumbing decisions aren’t binary. There’s often a “repair now,” “repair better,” and “replace to avoid
+            repeat” path. We show you the pros/cons in plain language:
+          </p>
+          <ul class="list">
+            <li><strong>Durability:</strong> how long should this fix last under normal use?</li>
+            <li><strong>Risk:</strong> what’s the chance you’ll need a second visit soon?</li>
+            <li><strong>Disruption:</strong> will this require opening walls, shutting water, or scheduling around tenants?</li>
+            <li><strong>Total cost:</strong> what is the likely cost over a few years, not just today?</li>
+          </ul>
+          <p>
+            Then you decide. We respect budgets, and we also respect the long-term consequences of cheap materials. When
+            something will predictably fail, we say so.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>4) Clean execution</h3>
+          <p>
+            “Clean work” is not a slogan; it’s a set of habits:
+          </p>
+          <ul class="list">
+            <li>Shoe covers or clean footwear policies.</li>
+            <li>Surface protection where we’ll be kneeling or placing tools.</li>
+            <li>Containment for drain work (so residue does not spread).</li>
+            <li>Vacuuming and wipe-down at completion.</li>
+            <li>Parts and packaging removed from the site unless you want to keep spares.</li>
+          </ul>
+          <p>
+            If we open a wall or access panel, we make it neat and serviceable. Even when another contractor will patch
+            later, we treat the opening like a professional handoff.
+          </p>
+        </div>
+      </div>
+
+      <div style="height:14px"></div>
+
+      <div class="split">
+        <div class="callout">
+          <h3>5) Proof, not promises</h3>
+          <p>
+            Many plumbing failures are invisible once fixed. To reduce anxiety, we provide proof where it makes sense:
+          </p>
+          <ul class="list">
+            <li><strong>Before/after photos</strong> (especially for hidden leaks or corroded fittings).</li>
+            <li><strong>Pressure test results</strong> when lines were repaired or reconfigured.</li>
+            <li><strong>Camera footage highlights</strong> for sewer work, with annotated notes.</li>
+            <li><strong>Maintenance guidance</strong> tailored to your setup (not generic “tips”).</li>
+          </ul>
+          <p>
+            The point is simple: you should feel confident the problem is resolved and understand how to keep it that way.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>6) Follow-through</h3>
+          <p>
+            We treat follow-through as part of the job, not a courtesy. If a part is backordered, you get updates. If we
+            recommend a future repair, we give you a written note with “why,” “what happens if you wait,” and “what to
+            watch for.” If you’re a property manager, you’ll receive a clean summary you can forward to owners.
+          </p>
+          <p class="quote">
+            Plumbing should not be a recurring mystery. When we leave, you should know what happened, what changed, and what
+            the next smart step is—if any.
+          </p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="sectionTitle">
+        <h2>Pricing philosophy</h2>
+        <p>
+          We’ll never be the cheapest number on a rushed estimate. We aim to be the best value when you measure quality,
+          longevity, and the cost of repeat visits.
+        </p>
+      </div>
+
+      <div class="grid3">
+        <div class="card">
+          <h3>Transparency</h3>
+          <p>
+            We explain what you’re paying for: labor time, diagnostic time, parts, travel/dispatch, and specialized equipment
+            when used. Some jobs are simple and we keep them simple. Others look simple until the wall is opened and we
+            discover the “last repair” was done incorrectly—often without shutoffs or with incompatible fittings.
+          </p>
+          <p>
+            When complexity is possible, we state it upfront. You should never feel like the price changed because you
+            “asked too many questions.”
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Options</h3>
+          <p>
+            On many jobs we offer two or three viable approaches. For example, a corroded valve might be replaced as a single
+            component if the surrounding piping is healthy, or we might recommend a short repipe section if the adjacent
+            joints show early failure. We show these as options with tradeoffs.
+          </p>
+          <p>
+            The goal is to avoid “gotchas” and ensure you know what outcome you’re buying.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Respect for budget</h3>
+          <p>
+            Budget constraints are real. We work with them by prioritizing safety and preventing catastrophic damage first.
+            If you need to stage a larger repair, we’ll help you stage it intelligently—without pretending that temporary
+            work is permanent.
+          </p>
+          <p>
+            We also share what *not* to spend money on: gimmicky “flushable” products, questionable drain chemicals, and
+            cheap fixtures that become expensive because parts are unavailable.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <h2>Proof: what we optimize for</h2>
+        <p>
+          Every plumbing company says “quality.” Here are the measurable, practical outcomes we actually optimize for.
+        </p>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>Outcome #1: Fewer repeat failures</h3>
+          <p>
+            Repeat problems usually come from one of three things: misdiagnosis, cheap parts, or ignored system constraints.
+            We address each directly.
+          </p>
+          <p>
+            <strong>Misdiagnosis:</strong> We test assumptions. A “clog” might be a venting issue. A “bad heater” might be a
+            mixing valve. A “mystery smell” might be a dry trap or failed wax ring. These sound subtle, but the difference
+            between correct and incorrect diagnosis is often hundreds or thousands of dollars.
+          </p>
+          <p>
+            <strong>Parts quality:</strong> We choose components with reliable seals, replaceable cartridges, and accessible
+            service paths. We avoid oddball fittings that complicate future repairs unless there’s a good reason.
+          </p>
+          <p>
+            <strong>Constraints:</strong> If your water pressure is too high, fixtures will fail. If your supply is acidic,
+            copper can thin. If you have old galvanized, it will rust internally. We call out constraints so you can make
+            informed upgrades.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Outcome #2: Communication that lowers stress</h3>
+          <p>
+            Plumbing tends to happen at the worst times. Stress rises when you don’t know what is happening or what it will
+            cost. Our communication is built around reducing that stress:
+          </p>
+          <ul class="list">
+            <li><strong>Before arrival:</strong> clear arrival windows and confirmation messages.</li>
+            <li><strong>During diagnosis:</strong> explanation of what we’re testing and why.</li>
+            <li><strong>Before work:</strong> estimate, options, and a quick “what could change.”</li>
+            <li><strong>After work:</strong> walkthrough, documentation, and maintenance notes.</li>
+          </ul>
+          <p>
+            We believe that even if the repair is inconvenient, you should feel respected and informed. That’s the difference
+            between “handled” and “survived.”
+          </p>
+        </div>
+      </div>
+
+      <div style="height:14px"></div>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>Outcome #3: Long-term water safety</h3>
+          <p>
+            Water is not just convenience; it’s health. Backflow prevention, correct cross-connection control, and safe
+            heater settings matter. We pay attention to:
+          </p>
+          <ul class="list">
+            <li><strong>Backflow risk</strong> in irrigation, commercial sinks, and mixed-use spaces.</li>
+            <li><strong>Temperature safety</strong> (scald prevention for families and vulnerable occupants).</li>
+            <li><strong>Material compatibility</strong> so you don’t create corrosion at mixed-metal joints.</li>
+            <li><strong>Ventilation and combustion safety</strong> where gas appliances are involved.</li>
+          </ul>
+          <p>
+            This is where professional plumbing becomes more than “fixing a leak.” It’s stewardship of a critical system in
+            your home or facility.
+          </p>
+          <div class="imgSlot">
+            <img src="plumber6.jpg" alt="Backflow testing equipment (placeholder: plumber6.jpg)">
+          </div>
+          <p style="margin:10px 0 0; color:var(--muted); font-size:12px">
+            Image placeholder: <span class="mono">plumber6.jpg</span>
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Outcome #4: Cleaner, quieter systems</h3>
+          <p>
+            Not all plumbing problems are emergencies. Some are slow degradations: hammering pipes, inconsistent pressure,
+            a toilet that “runs sometimes,” or a drain that gurgles. These are signals. We treat them seriously because they
+            often predict bigger failures.
+          </p>
+          <p>
+            We solve the root cause: pressure regulation to reduce hammer, vent corrections to stop gurgle, fill valve
+            replacements to stop phantom running, and proper trap/arm configurations to keep sewer gas where it belongs.
+          </p>
+          <p class="quote">
+            A good plumbing system is boring. It does its job quietly for years. We aim to make yours boring.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <h2>Case studies</h2>
+        <p>
+          Fictional examples based on real patterns. Each case includes the “why” behind the fix, so you can recognize
+          similar situations in your own property.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Case study A: “The slow leak that looked like bad grout”</h3>
+        <p>
+          A homeowner called about a bathroom that smelled damp. The shower grout looked stained and there was mild swelling
+          at the baseboard. A previous handyman had recommended “regrouting and resealing” as the fix. That’s a common
+          misread: grout and caulk can hide a leak, but they rarely cause the underlying moisture.
+        </p>
+        <p>
+          Our technician began with moisture mapping around the shower perimeter and checked the supply lines feeding the
+          shower valve. The moisture pattern wasn’t consistent with splash-out; it traced toward the valve wall. A pressure
+          test on the hot line showed a slow drop. That narrowed the issue to a supply leak rather than a drain failure.
+        </p>
+        <p>
+          We opened a small access panel behind the valve (in a closet on the opposite side to minimize disruption). Inside,
+          we found a pinhole leak on a short copper stub that had been stressed by an earlier valve replacement. The copper
+          had thinned at a bend where it was rubbing against a sharp framing edge. It wasn’t dramatic—just persistent.
+        </p>
+        <p>
+          <strong>Fix:</strong> we replaced the stressed section with properly supported piping and a protective sleeve at the
+          framing contact point, then re-secured the valve body to reduce movement. We also inspected the remaining joints
+          for early signs of corrosion. The repair included a post-fix pressure confirmation and a moisture re-check.
+        </p>
+        <p>
+          <strong>Outcome:</strong> the smell disappeared within days as the area dried. Most importantly, the homeowner avoided
+          a “cosmetic” repair that would have masked the leak and allowed mold to progress behind the wall.
+        </p>
+        <div class="imgSlot">
+          <img src="plumber7.jpg" alt="Wall access panel behind shower valve (placeholder: plumber7.jpg)">
+        </div>
+        <p style="margin:10px 0 0; color:var(--muted); font-size:12px">
+          Image placeholder: <span class="mono">plumber7.jpg</span>
+        </p>
+      </div>
+
+      <div style="height:14px"></div>
+
+      <div class="card">
+        <h3>Case study B: “Restaurant hand sink keeps backing up”</h3>
+        <p>
+          A small restaurant reported that their hand sink would back up during busy shifts. They had paid for drain snaking
+          three times in six months. Each time, the line cleared temporarily. Recurring clogs in commercial settings usually
+          indicate a system constraint: grease load, improper venting, poor slope, or a partial obstruction downstream.
+        </p>
+        <p>
+          We started with a camera inspection and identified two issues. First, the sink line tied into a horizontal run with
+          minimal slope, creating a low-velocity zone where residue settled. Second, the venting was inadequate, which caused
+          poor drainage and the familiar “glug-glug” sound. The snaking had been treating the symptom, not the system.
+        </p>
+        <p>
+          <strong>Fix:</strong> we reworked the tie-in to improve slope and replaced a problematic section with smoother,
+          correctly sized piping. We also corrected venting so the drain could breathe. Finally, we provided a grease and
+          cleaning protocol that reduced residue buildup without harming pipe materials.
+        </p>
+        <p>
+          <strong>Outcome:</strong> the sink drained consistently, staff wasted less time, and the owner stopped paying for
+          recurring emergency calls. The long-term savings exceeded the cost of the rework within a year.
+        </p>
+        <div class="imgSlot">
+          <img src="plumber8.jpg" alt="Commercial sink and drain line rework (placeholder: plumber8.jpg)">
+        </div>
+        <p style="margin:10px 0 0; color:var(--muted); font-size:12px">
+          Image placeholder: <span class="mono">plumber8.jpg</span>
+        </p>
+      </div>
+
+      <div style="height:14px"></div>
+
+      <div class="card">
+        <h3>Case study C: “Sewer backup after heavy rain”</h3>
+        <p>
+          A family experienced a basement drain backup during a storm. A quick snake restored flow, but the smell and anxiety
+          remained. Rain-triggered backups often point to one of a few culprits: root intrusion, compromised joints, a
+          bellied (sagging) line, or infiltration from stormwater where it shouldn’t be.
+        </p>
+        <p>
+          We performed a camera inspection and saw root intrusion at a joint roughly thirty feet from the cleanout. The joint
+          had a slight offset, allowing roots to catch debris. We also noticed evidence of recurring overflow—staining and
+          residue patterns that suggested the problem wasn’t new.
+        </p>
+        <p>
+          <strong>Fix options:</strong> we provided three: (1) scheduled root cutting every 6–12 months, (2) spot repair of the
+          offset joint, (3) relining the affected run for long-term root resistance. Each option came with a projected cost
+          and risk profile.
+        </p>
+        <p>
+          The family chose spot repair paired with a short-term root cut. We executed the repair with minimal disruption,
+          confirmed alignment on camera, and documented footage for their records.
+        </p>
+        <p>
+          <strong>Outcome:</strong> no backups during subsequent storms, and the homeowner understood exactly what failed, what
+          was corrected, and what warning signs to watch for in the future.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="maintenance">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <h2>Maintenance plans</h2>
+        <p>
+          Maintenance is the quiet budget saver. It reduces emergencies, extends equipment life, and gives you predictable
+          scheduling instead of last-minute panic.
+        </p>
+      </div>
+
+      <div class="grid3">
+        <div class="card">
+          <h3>Home Essentials</h3>
+          <p>
+            For homeowners who want fewer surprises. Designed around early detection and simple upkeep that prevents costly
+            failures.
+          </p>
+          <ul class="list">
+            <li>Annual whole-home plumbing check</li>
+            <li>Water heater health review (temperature, valves, sediment indicators)</li>
+            <li>Fixture leak scan (toilets, faucets, supply lines)</li>
+            <li>Priority scheduling window</li>
+            <li>Written “watch list” of future risks</li>
+          </ul>
+          <p><small>Ideal for: single-family homes, townhomes, busy families, new homeowners.</small></p>
+        </div>
+
+        <div class="card">
+          <h3>Drain Defense</h3>
+          <p>
+            For properties with a history of slow drains, root issues, or older sewer lines. Prevents backups with data, not
+            luck.
+          </p>
+          <ul class="list">
+            <li>Camera baseline inspection (year 1)</li>
+            <li>Scheduled main line maintenance as needed</li>
+            <li>Root monitoring and targeted clearing</li>
+            <li>Documentation for property records</li>
+            <li>Discounted emergency response</li>
+          </ul>
+          <p><small>Ideal for: older neighborhoods, tree-heavy lots, rental portfolios.</small></p>
+        </div>
+
+        <div class="card">
+          <h3>Commercial Continuity</h3>
+          <p>
+            For businesses where downtime costs money. Prioritizes predictable service and compliance-friendly records.
+          </p>
+          <ul class="list">
+            <li>Quarterly restroom and fixture checks</li>
+            <li>Grease management support (if applicable)</li>
+            <li>Backflow documentation packet support</li>
+            <li>After-hours scheduling options</li>
+            <li>Facility manager reporting summary</li>
+          </ul>
+          <p><small>Ideal for: restaurants, offices, clinics, multi-tenant spaces.</small></p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="split">
+        <div class="card">
+          <h3>What maintenance actually prevents</h3>
+          <p>
+            The most common emergency calls we see are the end result of predictable chains. Maintenance breaks those chains:
+          </p>
+          <p>
+            <strong>Chain 1:</strong> slow toilet fill → valve strain → running toilet → high bill + internal wear → overflow.
+            A quick check catches it early.
+          </p>
+          <p>
+            <strong>Chain 2:</strong> high pressure → repeated washer failures → supply line burst → cabinet damage. Pressure
+            regulation reduces risk across the whole home.
+          </p>
+          <p>
+            <strong>Chain 3:</strong> minor drain gurgle → vent restriction unnoticed → slow drainage → backups under load.
+            Early detection means less mess and less cost.
+          </p>
+          <p>
+            <strong>Chain 4:</strong> water heater sediment → reduced efficiency → overheating → relief valve discharge → tank
+            failure. Flushing and inspection extend lifespan.
+          </p>
+          <p>
+            Most “unexpected” plumbing disasters were expected by the system. Maintenance is how you listen.
+          </p>
+        </div>
+
+        <div class="callout">
+          <h3>Homeowner education (we make it usable)</h3>
+          <p>
+            We include simple education because it prevents damage. Not a lecture—just practical steps that matter:
+          </p>
+          <ul class="list">
+            <li>Where your main shutoff is and how to turn it safely.</li>
+            <li>How to recognize a failing fill valve vs. a flapper issue.</li>
+            <li>Which cleaning products damage seals or pipe materials.</li>
+            <li>What “normal” water heater behavior looks like.</li>
+          </ul>
+          <p>
+            The goal is to make you less dependent on emergencies—and more in control of your property.
+          </p>
+          <div class="imgSlot">
+            <img src="plumber9.jpg" alt="Technician showing homeowner shutoff valve location (placeholder: plumber9.jpg)">
+          </div>
+          <p style="margin:10px 0 0; color:var(--muted); font-size:12px">
+            Image placeholder: <span class="mono">plumber9.jpg</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <h2>FAQ</h2>
+        <p>
+          The questions people ask right before booking. If yours isn’t here, ask—we’ll answer plainly.
+        </p>
+      </div>
+
+      <details>
+        <summary>Do you really do 24/7 emergency service?</summary>
+        <p>
+          Yes. We maintain an on-call rotation and prioritize issues that risk property damage or sanitation hazards:
+          burst pipes, active leaks, sewer backups, no-water situations, and certain heater failures. Not every “urgent”
+          issue is an emergency, but we’ll help you assess severity and schedule accordingly.
+        </p>
+      </details>
+
+      <details>
+        <summary>How do estimates work?</summary>
+        <p>
+          For common repairs, we can often provide a range from your description plus photos. On-site, we confirm diagnosis
+          and provide a clear estimate before work begins. If there are multiple viable repair paths, we’ll outline them and
+          explain the tradeoffs. If something changes (like hidden damage discovered after access), we pause and discuss
+          before proceeding.
+        </p>
+      </details>
+
+      <details>
+        <summary>Do you work with landlords and property managers?</summary>
+        <p>
+          Yes. We can coordinate tenant access, provide written summaries, and maintain a property history so recurring issues
+          are tracked intelligently. The goal is fewer repeat calls and clearer decision-making for owners.
+        </p>
+      </details>
+
+      <details>
+        <summary>Can you install fixtures I bought online?</summary>
+        <p>
+          Often, yes—but we’ll confirm compatibility and quality. Some bargain fixtures look good but have poor internal
+          parts, inconsistent sizing, or limited replacement availability. If your fixture is likely to create future issues,
+          we’ll tell you upfront and can recommend alternatives.
+        </p>
+      </details>
+
+      <details>
+        <summary>What should I do first if I have a leak?</summary>
+        <p>
+          If it’s active and you can safely do so: shut off the nearest fixture valve (under-sink shutoff) or the home’s main
+          shutoff, then relieve pressure by opening a faucet. Avoid using electrical devices in wet areas. Move valuables away
+          from water flow. If there’s sewer water, avoid contact and ventilate. Then call us—we’ll guide you.
+        </p>
+      </details>
+
+      <details>
+        <summary>Do you use trenchless sewer methods?</summary>
+        <p>
+          When appropriate. Not every line qualifies, and trenchless isn’t a magic wand. We use camera diagnostics to determine
+          whether relining, spot repair, or traditional replacement is the smartest approach for your specific conditions.
+        </p>
+      </details>
+
+      <div class="imgSlot" style="margin-top:14px">
+        <img src="plumber10.jpg" alt="Team photo outside service van (placeholder: plumber10.jpg)">
+      </div>
+      <p style="margin:10px 0 0; color:var(--muted); font-size:12px">
+        Image placeholder: <span class="mono">plumber10.jpg</span>
+      </p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <h2>Request a quote</h2>
+        <p>
+          Tell us what’s going on. The more detail you share, the more accurate our first response can be.
+          (This is a static demo form—wire it to your backend/email service as needed.)
+        </p>
+      </div>
+
+      <div class="split">
+        <div class="card">
+          <h3>What to include for faster help</h3>
+          <p>
+            If you’re comfortable, include:
+          </p>
+          <ul class="list">
+            <li>Where the problem is (kitchen, basement, commercial restroom, etc.).</li>
+            <li>When it started and whether it’s getting worse.</li>
+            <li>Any recent changes (renovation, new appliance, cold snap, heavy rain).</li>
+            <li>Photos/video of the affected area, shutoffs, or visible damage.</li>
+            <li>Whether water must be shut off to stop the issue.</li>
+          </ul>
+          <p>
+            If it’s an emergency, skip the form and call your local emergency line. For this demo site, use the placeholder
+            phone number below.
+          </p>
+
+          <div class="divider"></div>
+
+          <p style="margin:0"><strong>Phone:</strong> <span class="nowrap">(555) 014-GLEN</span></p>
+          <p style="margin:6px 0 0"><strong>Email:</strong> hello@glenelgplumbing.example</p>
+          <p style="margin:6px 0 0"><strong>Service area:</strong> Glenelg + surrounding suburbs (fictional)</p>
+          <p class="fine">
+            Demo disclaimer: This is fictional contact data for your mock site. Replace with real contact info before launch.
+          </p>
+        </div>
+
+        <div class="callout">
+          <h3>Quote form</h3>
+          <form class="form" onsubmit="event.preventDefault(); alert('Demo form submitted (no backend connected).');">
+            <div>
+              <label for="name">Full name</label>
+              <input id="name" name="name" placeholder="Alex Morgan" required />
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" placeholder="(555) 000-0000" required />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="alex@example.com" required />
+            </div>
+            <div>
+              <label for="type">Property type</label>
+              <select id="type" name="type">
+                <option>Home / Residential</option>
+                <option>Business / Commercial</option>
+                <option>Rental / Property management</option>
+              </select>
+            </div>
+            <div class="full">
+              <label for="issue">What’s going on?</label>
+              <textarea id="issue" name="issue" placeholder="Describe symptoms, timing, and any recent changes..."></textarea>
+            </div>
+            <div class="full">
+              <label for="urgency">Urgency</label>
+              <select id="urgency" name="urgency">
+                <option>Standard (next available)</option>
+                <option>Urgent (within 24–48 hours)</option>
+                <option>Emergency (active leak / backup)</option>
+              </select>
+            </div>
+            <div class="full">
+              <button class="btn primary" type="submit">Submit request</button>
+              <span class="fine" style="display:inline-block; margin-left:10px">
+                You’ll receive a response with next steps and scheduling options.
+              </span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footGrid">
+        <div>
+          <strong>Glenelg Plumbing</strong>
+          <p style="margin:10px 0 0; color:rgba(234,240,255,.84)">
+            Plumbing that respects your time, your home, and your peace of mind. We exist to make essential systems reliable,
+            understandable, and boring—in the best possible way.
+          </p>
+          <p class="fine">
+            © <span id="year"></span> Glenelg Plumbing (fictional demo). This page is original content and layout. Replace
+            placeholder images (<span class="mono">plumber1.jpg</span> … <span class="mono">plumber10.jpg</span>) with your own.
+          </p>
+        </div>
+        <div>
+          <div class="card" style="padding:14px">
+            <h3 style="margin:0 0 6px">Quick links</h3>
+            <p style="margin:0; color:var(--muted); font-size:13px">
+              <a href="#services">Services</a> ·
+              <a href="#approach">How we work</a> ·
+              <a href="#proof">Proof</a> ·
+              <a href="#stories">Case studies</a> ·
+              <a href="#maintenance">Maintenance</a> ·
+              <a href="#faq">FAQ</a> ·
+              <a href="#contact">Contact</a>
+            </p>
+            <p style="margin:10px 0 0; color:var(--muted); font-size:12px">
+              Built as a single-file one-page site for fast deployment.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
